@@ -2,6 +2,12 @@ import express from "express";
 import cluster from "cluster";
 const numCPUs = navigator.hardwareConcurrency;
 
+console.log({
+  runtime: navigator.userAgent,
+  NODE_ENV: process.env.NODE_ENV,
+  threadpool: process.env.UV_THREADPOOL_SIZE,
+});
+
 if (cluster.isPrimary) {
   console.log(`Master process ${process.pid} is running`);
 
